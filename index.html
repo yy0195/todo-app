@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="심플하고 직관적이며 반응형 디자인이 적용된 하루 일정 관리 투두 리스트 애플리케이션입니다.">
+  <title>Simple ToDo List - 심플 투두 리스트</title>
+  <!-- Google Fonts: Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container" id="app-container">
+    <header class="app-header">
+      <div class="logo-area">
+        <div class="logo-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 11 12 14 22 4"></polyline>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+          </svg>
+        </div>
+        <h1>Simple ToDo</h1>
+      </div>
+      <p class="subtitle">오늘 해야 할 일을 효율적으로 관리하세요</p>
+    </header>
+
+    <!-- Progress Statistics Section -->
+    <section class="stats-section" id="stats-section">
+      <div class="stats-text">
+        <span class="stats-title">진행 상황</span>
+        <span class="stats-counter" id="stats-counter">0 / 0 완료</span>
+      </div>
+      <div class="progress-bar-container">
+        <div class="progress-bar-fill" id="progress-bar-fill" style="width: 0%"></div>
+      </div>
+    </section>
+
+    <!-- Task Input Section -->
+    <main class="todo-main">
+      <form id="todo-form" class="todo-form">
+        <div class="input-wrapper">
+          <input 
+            type="text" 
+            id="todo-input" 
+            placeholder="새로운 할 일을 입력하세요..." 
+            autocomplete="off"
+            required
+            aria-label="새로운 할 일 입력창"
+          >
+          <button type="button" id="clear-input-btn" class="clear-btn" aria-label="입력 지우기" style="display: none;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <button type="submit" id="add-btn" class="add-button">
+          <span>추가</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+        </button>
+      </form>
+
+      <!-- Empty State View -->
+      <div id="empty-state" class="empty-state">
+        <div class="empty-icon">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <polyline points="10 9 9 9 8 9"></polyline>
+          </svg>
+        </div>
+        <h3>등록된 할 일이 없습니다</h3>
+        <p>오늘의 첫 번째 할 일을 작성하고 추가해 보세요!</p>
+      </div>
+
+      <!-- Task List -->
+      <ul id="todo-list" class="todo-list" style="display: none;"></ul>
+    </main>
+
+    <!-- Footer with simple info -->
+    <footer class="app-footer">
+      <p>&copy; 2026 Simple ToDo List. Built with style and precision.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
